@@ -5,7 +5,7 @@
     "repository": "https://github.com/daryllimyt/cursor-plugins-compat"
   },
   "targets": {
-    "codex": ["teaching", "cli-for-agent", "cursor-sdk"],
+    "codex": ["teaching", "cli-for-agent", "cursor-sdk", "thermos"],
     "claude": [
       "teaching",
       "cursor-team-kit",
@@ -31,13 +31,14 @@
     "cursor-team-kit": "Claude Code only: bundled agents are preserved; Cursor rules are not imported.",
     "orchestrate": "Claude Code only: its explicit slash-command skill disables model invocation, which Codex plugin validation rejects.",
     "pstack": "Claude Code only and experimental: bundled agents load, but transcript and model setup workflows remain Cursor-specific.",
-    "thermos": "Claude Code only: relies on its two bundled custom review agents."
+    "thermos": "Codex delegates the two review passes through skill instructions; Claude Code uses the bundled custom review agents."
   },
   "defaultPrompts": {
     "teaching": ["Use Teaching to create a practice plan for this topic."],
     "cli-for-agent": [
       "Use CLI for Agents to review this command-line interface."
     ],
-    "cursor-sdk": ["Use Cursor SDK to design this Cursor agent integration."]
+    "cursor-sdk": ["Use Cursor SDK to design this Cursor agent integration."],
+    "thermos": ["Use Thermos to review this branch with parallel subagents."]
   }
 }
