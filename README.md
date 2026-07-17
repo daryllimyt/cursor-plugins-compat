@@ -17,15 +17,18 @@ codex plugin marketplace add daryllimyt/cursor-plugins-compat
 codex
 ```
 
-Codex currently publishes the skill-only plugins whose required components can
-load without Cursor-specific hooks or bundled custom-agent definitions:
+Codex currently publishes the plugins whose required components can load
+without Cursor-specific hooks:
 
 - `teaching`
 - `cli-for-agent`
 - `cursor-sdk`
+- `thermos`
 
 `cursor-sdk` still operates on Cursor APIs and requires its documented Cursor
 credentials; compatibility here means it can be invoked safely from Codex.
+`thermos` asks Codex to run its two review passes as parallel subagents; Claude
+Code uses the plugin's bundled custom review agents.
 
 ## Use with Claude Code
 
