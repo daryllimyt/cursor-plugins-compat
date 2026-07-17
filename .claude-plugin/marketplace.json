@@ -1,0 +1,119 @@
+{
+  "name": "cursor-plugins-compat",
+  "owner": {
+    "name": "Cursor",
+    "email": "plugins@cursor.com"
+  },
+  "metadata": {
+    "description": "Cursor plugins packaged for compatible Claude Code workflows."
+  },
+  "plugins": [
+    {
+      "name": "teaching",
+      "source": "./teaching",
+      "description": "Skill mapping, practice plans, and learning retrospectives.",
+      "category": "utilities",
+      "tags": [
+        "teaching",
+        "education",
+        "practice"
+      ]
+    },
+    {
+      "name": "cursor-team-kit",
+      "source": "./cursor-team-kit",
+      "description": "Internal team workflows used by Cursor developers for CI, code review, shipping, local automation, and verification.",
+      "category": "developer-tools",
+      "tags": [
+        "internal-workflows",
+        "quality",
+        "delivery",
+        "review",
+        "automation"
+      ]
+    },
+    {
+      "name": "thermos",
+      "source": "./thermos",
+      "description": "Thermo-nuclear branch review: deep security/correctness audits, harsh code-quality rubrics, parallel subagents, thermos orchestration, and optional merge-ready PR flows.",
+      "category": "developer-tools",
+      "tags": [
+        "review",
+        "quality",
+        "shipping",
+        "automation"
+      ]
+    },
+    {
+      "name": "create-plugin",
+      "source": "./create-plugin",
+      "description": "Scaffold and validate new Cursor plugins.",
+      "category": "developer-tools",
+      "tags": [
+        "meta",
+        "authoring",
+        "templates"
+      ]
+    },
+    {
+      "name": "agent-compatibility",
+      "source": "./agent-compatibility",
+      "description": "CLI-backed repo compatibility scans plus Cursor agents that audit startup, validation, and docs against reality.",
+      "category": "developer-tools",
+      "tags": [
+        "agents",
+        "compatibility",
+        "quality",
+        "workflow"
+      ]
+    },
+    {
+      "name": "cli-for-agent",
+      "source": "./cli-for-agent",
+      "description": "Patterns for designing CLIs that coding agents can run reliably: flags, help with examples, pipelines, errors, idempotency, dry-run.",
+      "category": "developer-tools",
+      "tags": [
+        "cli",
+        "agents",
+        "automation",
+        "developer-tools"
+      ]
+    },
+    {
+      "name": "cursor-sdk",
+      "source": "./cursor-sdk",
+      "description": "Build apps, scripts, CI pipelines, and automations on top of the Cursor TypeScript SDK (@cursor/sdk) — runtime selection, auth, streaming, MCP, error handling, and ready-to-extend integration patterns.",
+      "category": "developer-tools",
+      "tags": [
+        "sdk",
+        "agents",
+        "automation",
+        "developer-tools"
+      ]
+    },
+    {
+      "name": "orchestrate",
+      "source": "./orchestrate",
+      "description": "Fan large tasks out across parallel Cursor cloud agents with planners, workers, verifiers, and structured handoffs.",
+      "category": "developer-tools",
+      "tags": [
+        "agents",
+        "automation",
+        "developer-tools",
+        "sdk"
+      ]
+    },
+    {
+      "name": "pstack",
+      "source": "./pstack",
+      "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+      "category": "developer-tools",
+      "tags": [
+        "workflow",
+        "principles",
+        "review",
+        "planning"
+      ]
+    }
+  ]
+}

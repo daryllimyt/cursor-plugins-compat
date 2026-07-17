@@ -1,0 +1,37 @@
+{
+  "name": "cli-for-agent",
+  "version": "1.0.0",
+  "description": "Patterns for designing CLIs that coding agents can run reliably: non-interactive flags, layered help with examples, pipelines, actionable errors, idempotency, and dry-run.",
+  "author": {
+    "name": "Cursor",
+    "email": "plugins@cursor.com",
+    "url": "https://github.com/daryllimyt/cursor-plugins-compat"
+  },
+  "homepage": "https://github.com/cursor/plugins/tree/main/cli-for-agent",
+  "license": "MIT",
+  "keywords": [
+    "cli",
+    "command-line",
+    "agents",
+    "automation",
+    "terminal",
+    "flags",
+    "help"
+  ],
+  "skills": "./skills/",
+  "repository": "https://github.com/daryllimyt/cursor-plugins-compat",
+  "interface": {
+    "displayName": "CLI for Agents",
+    "shortDescription": "Patterns for designing CLIs that coding agents can run reliably: non-interactive flags, layered help with examples, pipelines, actionable errors, idempotency, and dry-run.",
+    "longDescription": "Patterns for designing CLIs that coding agents can run reliably: non-interactive flags, layered help with examples, pipelines, actionable errors, idempotency, and dry-run.",
+    "developerName": "Cursor",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/cursor/plugins/tree/main/cli-for-agent",
+    "defaultPrompt": [
+      "Use CLI for Agents to review this command-line interface."
+    ]
+  }
+}

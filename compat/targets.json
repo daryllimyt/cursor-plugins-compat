@@ -1,0 +1,43 @@
+{
+  "marketplace": {
+    "name": "cursor-plugins-compat",
+    "displayName": "Cursor Plugins Compat",
+    "repository": "https://github.com/daryllimyt/cursor-plugins-compat"
+  },
+  "targets": {
+    "codex": ["teaching", "cli-for-agent", "cursor-sdk"],
+    "claude": [
+      "teaching",
+      "cursor-team-kit",
+      "thermos",
+      "create-plugin",
+      "agent-compatibility",
+      "cli-for-agent",
+      "cursor-sdk",
+      "orchestrate",
+      "pstack"
+    ]
+  },
+  "excluded": {
+    "continual-learning": "Uses Cursor-specific stop hooks, transcript paths, and state storage.",
+    "ralph-loop": "Uses Cursor-specific stop and afterAgentResponse hook contracts.",
+    "pr-review-canvas": "Requires the Cursor Canvas runtime and SDK.",
+    "docs-canvas": "Requires the Cursor Canvas runtime and SDK."
+  },
+  "notes": {
+    "agent-compatibility": "Claude Code only: relies on bundled custom agents.",
+    "create-plugin": "Claude Code only: creates and reviews Cursor plugins and relies on bundled agents.",
+    "cursor-sdk": "Runs in either host but still targets the Cursor SDK and requires its normal credentials.",
+    "cursor-team-kit": "Claude Code only: bundled agents are preserved; Cursor rules are not imported.",
+    "orchestrate": "Claude Code only: its explicit slash-command skill disables model invocation, which Codex plugin validation rejects.",
+    "pstack": "Claude Code only and experimental: bundled agents load, but transcript and model setup workflows remain Cursor-specific.",
+    "thermos": "Claude Code only: relies on its two bundled custom review agents."
+  },
+  "defaultPrompts": {
+    "teaching": ["Use Teaching to create a practice plan for this topic."],
+    "cli-for-agent": [
+      "Use CLI for Agents to review this command-line interface."
+    ],
+    "cursor-sdk": ["Use Cursor SDK to design this Cursor agent integration."]
+  }
+}

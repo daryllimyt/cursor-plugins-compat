@@ -4,8 +4,13 @@ on:
   pull_request:
     paths:
       - ".cursor-plugin/marketplace.json"
+      - ".claude-plugin/marketplace.json"
+      - ".agents/plugins/marketplace.json"
       - "**/plugin.json"
+      - "compat/**"
       - "schemas/**"
+      - "scripts/generate-compat.mjs"
+      - "scripts/validate-compat.mjs"
 
 jobs:
   validate:
@@ -21,4 +26,9 @@ jobs:
         run: npm install --no-save ajv ajv-formats
 
       - name: Validate plugin definitions
-        run: node scripts/validate-plugins.mjs
+        run: |
+          node scripts/validate-plugins.mjs
+          node scripts/generate-compat.mjs
+          git diff --exit-code
+          node scripts/validate-compat.mjs
+          npx --yes @anthropic-ai/claude-code@2.1.212 plugin validate --strict .

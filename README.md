@@ -2,6 +2,65 @@
 
 Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest.
 
+This fork adds generated compatibility catalogs for Codex and Claude Code while
+keeping the upstream Cursor manifests intact. The compatibility files are
+generated from the Cursor marketplace plus [`compat/targets.json`](compat/targets.json),
+so upstream updates remain straightforward to merge.
+
+## Use with Codex
+
+Add this repository as a marketplace, then install a plugin from `/plugins` in
+a new Codex session:
+
+```bash
+codex plugin marketplace add daryllimyt/cursor-plugins-compat
+codex
+```
+
+Codex currently publishes the skill-only plugins whose required components can
+load without Cursor-specific hooks or bundled custom-agent definitions:
+
+- `teaching`
+- `cli-for-agent`
+- `cursor-sdk`
+
+`cursor-sdk` still operates on Cursor APIs and requires its documented Cursor
+credentials; compatibility here means it can be invoked safely from Codex.
+
+## Use with Claude Code
+
+Add the marketplace and install a plugin by name:
+
+```text
+/plugin marketplace add daryllimyt/cursor-plugins-compat
+/plugin install teaching@cursor-plugins-compat
+```
+
+Claude Code additionally publishes plugins whose bundled custom agents map to
+Claude Code's plugin model. Cursor `rules/` are not imported.
+
+## Compatibility boundaries
+
+The compatibility layer intentionally excludes plugins that would load but fail
+at runtime:
+
+| Plugin               | Reason                                                   |
+| :------------------- | :------------------------------------------------------- |
+| `continual-learning` | Cursor-specific stop hooks, transcripts, and state paths |
+| `ralph-loop`         | Cursor-specific stop and response hook contracts         |
+| `pr-review-canvas`   | Requires the Cursor Canvas runtime and SDK               |
+| `docs-canvas`        | Requires the Cursor Canvas runtime and SDK               |
+
+`pstack` is experimental under Claude Code: its bundled agents load, but its
+transcript and model-configuration workflows still refer to Cursor locations.
+
+Regenerate and validate the compatibility layer after pulling upstream changes:
+
+```bash
+node scripts/generate-compat.mjs
+node scripts/validate-compat.mjs
+```
+
 ## Plugins
 
 | `name` | Plugin | Author | Category | `description` (from marketplace) |

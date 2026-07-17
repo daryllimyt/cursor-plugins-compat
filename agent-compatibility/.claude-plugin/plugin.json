@@ -1,0 +1,29 @@
+{
+  "name": "agent-compatibility",
+  "displayName": "Agent Compatibility",
+  "version": "1.0.0",
+  "description": "CLI-backed repo compatibility scans plus Cursor agents that audit startup, validation, and docs against reality.",
+  "author": {
+    "name": "Cursor",
+    "email": "plugins@cursor.com"
+  },
+  "homepage": "https://github.com/cursor/plugins/tree/main/agent-compatibility",
+  "license": "MIT",
+  "keywords": [
+    "agent-compatibility",
+    "agents",
+    "compatibility",
+    "cursor-plugin",
+    "repo-audit",
+    "startup",
+    "validation"
+  ],
+  "skills": "./skills/",
+  "repository": "https://github.com/daryllimyt/cursor-plugins-compat",
+  "agents": [
+    "./agents/compatibility-scan-review.md",
+    "./agents/docs-reliability-review.md",
+    "./agents/startup-review.md",
+    "./agents/validation-review.md"
+  ]
+}
